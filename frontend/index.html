@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1017">
+    <title>System Health Monitor</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="System Health Monitor home">
+        <span class="brand-mark">H</span>
+        <span><strong>Pulse</strong><small>SYSTEM MONITOR</small></span>
+      </a>
+      <div class="nav-label">MONITORING</div>
+      <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+      <a class="nav-link" href="#history"><span>⌁</span> History</a>
+      <a class="nav-link" href="#logs"><span>≡</span> Application logs</a>
+      <div class="sidebar-bottom">
+        <span class="health-light"></span>
+        <div><strong>Local instance</strong><small>Metrics stay on this machine</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">System <span>/</span> <strong>Overview</strong></div>
+        <div class="top-actions">
+          <span id="api-status" class="status-chip"><i></i> Checking API</span>
+          <button id="refresh-button" class="button button-outline" type="button">↻ <span>Refresh</span></button>
+        </div>
+      </header>
+
+      <div class="page">
+        <section class="page-heading" id="overview">
+          <div>
+            <p class="eyebrow">LIVE SYSTEM TELEMETRY</p>
+            <h1>System overview</h1>
+            <p class="subheading">A local view of resource usage and application health.</p>
+          </div>
+          <div class="updated">LAST UPDATED <strong id="last-updated">—</strong></div>
+        </section>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+        <section class="metric-grid" aria-label="System metrics">
+          <article class="metric-card">
+            <div class="metric-heading"><span>CPU UTILIZATION</span><span class="metric-icon purple">◉</span></div>
+            <div class="metric-reading"><strong id="cpu-value">—</strong><span>%</span></div>
+            <div class="meter"><i id="cpu-meter"></i></div>
+            <div class="metric-foot"><span id="cpu-cores">— cores</span><span>Processor</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>MEMORY UTILIZATION</span><span class="metric-icon blue">▤</span></div>
+            <div class="metric-reading"><strong id="memory-value">—</strong><span>%</span></div>
+            <div class="meter"><i id="memory-meter"></i></div>
+            <div class="metric-foot"><span id="memory-detail">—</span><span>RAM</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>DISK UTILIZATION</span><span class="metric-icon orange">▱</span></div>
+            <div class="metric-reading"><strong id="disk-value">—</strong><span>%</span></div>
+            <div class="meter"><i id="disk-meter"></i></div>
+            <div class="metric-foot"><span id="disk-detail">—</span><span id="disk-path">Disk</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>SYSTEM UPTIME</span><span class="metric-icon green">◷</span></div>
+            <div class="uptime-reading" id="uptime-value">—</div>
+            <div class="metric-foot uptime-foot"><span id="application-status"><i class="health-light"></i> Application healthy</span><span>Host runtime</span></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel history-panel" id="history">
+            <div class="panel-heading">
+              <div><p class="eyebrow">PERSISTED SNAPSHOTS</p><h2>Recent system history</h2></div>
+              <span class="subtle" id="history-count">—</span>
+            </div>
+            <p class="panel-copy">A snapshot is saved whenever the overview endpoint is requested.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>TIME</th><th>CPU</th><th>MEMORY</th><th>DISK</th><th>APP STATUS</th></tr></thead>
+                <tbody id="history-body"><tr><td colspan="5" class="empty">Loading recent snapshots…</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel health-panel">
+            <div class="panel-heading"><div><p class="eyebrow">SERVICE CHECK</p><h2>API health</h2></div><span class="health-icon">✓</span></div>
+            <div class="health-summary"><span class="health-light"></span><strong id="service-health">Checking</strong></div>
+            <p class="panel-copy">The health endpoint verifies that the application process is responding.</p>
+            <div class="health-detail"><span>Health endpoint</span><code>GET /health</code></div>
+            <div class="health-detail"><span>Metrics endpoint</span><code>/api/system/overview</code></div>
+          </article>
+        </section>
+
+        <section class="panel logs-panel" id="logs">
+          <div class="panel-heading">
+            <div><p class="eyebrow">STRUCTURED APPLICATION EVENTS</p><h2>Recent application logs</h2></div>
+            <span class="log-legend"><i></i> LIVE</span>
+          </div>
+          <div class="log-table-wrap">
+            <table>
+              <thead><tr><th>TIME</th><th>LEVEL</th><th>LOGGER</th><th>MESSAGE</th></tr></thead>
+              <tbody id="logs-body"><tr><td colspan="4" class="empty">Waiting for application events…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer>Pulse System Monitor <span>·</span> Local metrics, local history.</footer>
+      </div>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
