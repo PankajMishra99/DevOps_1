@@ -5,32 +5,25 @@ A local-first Python monitoring application with a FastAPI REST API, responsive 
 ## Project structure
 
 ```text
-python-devops-monitor/
-|-- backend/
-|   |-- __init__.py
-|   `-- app/
-|       |-- __init__.py
-|       |-- __main__.py
-|       |-- config.py
-|       |-- database.py
-|       |-- logging_config.py
-|       |-- main.py
-|       |-- models.py
-|       |-- monitoring.py
-|       `-- schemas.py
-|-- frontend/
-|   |-- index.html
-|   |-- styles.css
-|   `-- app.js
-|-- tests/
-|   |-- conftest.py
-|   |-- test_api.py
-|   |-- test_database.py
-|   `-- test_monitoring.py
+cluster/
+|-- backend/                 # FastAPI application code
+|-- frontend/                # Browser dashboard
+|-- projects/                # Future modules/projects
+|-- tests/                   # Application tests
+|-- backup/                  # PostgreSQL backup files
+|-- data/                    # Application data
+|-- scripts/
+|   |-- backup.sh            # Linux/WSL PostgreSQL backup
+|   `-- restore.sh           # Linux/WSL PostgreSQL restore
+|-- .env
 |-- .env.example
+|-- .dockerignore
 |-- .gitignore
-|-- README.md
-`-- requirements.txt
+|-- backup-pulse.ps1         # Windows PostgreSQL backup
+|-- docker-compose.yml
+|-- Dockerfile
+|-- requirements.txt
+`-- README.md
 ```
 
 ## Python dependencies
@@ -55,6 +48,18 @@ To configure the application:
 3. Optionally set `MONITOR_DISK_PATH` to the filesystem path whose capacity should be reported and set `LOG_LEVEL` to `DEBUG`, `INFO`, `WARNING`, or `ERROR`.
 
 The database layer uses SQLAlchemy and accepts a PostgreSQL SQLAlchemy URL such as `postgresql+psycopg://user:password@host:5432/database`. SQLite remains the initial default. Keep local secrets in `.env`, which is excluded from source control.
+
+## Docker Compose backups
+
+Start the Compose services before backing up or restoring the PostgreSQL database. From the project root, run the scripts with Bash on Linux or WSL:
+
+```bash
+docker compose up -d
+bash scripts/backup.sh
+bash scripts/restore.sh backup/pulse_YYYY-MM-DD_HH-MM-SS.dump --yes
+```
+
+Backups are written to `backup/` as PostgreSQL custom-format dumps. Restore replaces matching database objects, so verify the selected dump before confirming with `--yes`. The Windows backup workflow is available in `backup-pulse.ps1`.
 
 ## Run locally
 

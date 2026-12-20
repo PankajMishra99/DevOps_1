@@ -1,0 +1,49 @@
+services:
+  pulse-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pulse-app:v1
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: "postgresql+psycopg://pulseuser:dev_password_123@postgres:5432/pulse_db"
+    volumes:
+      - pulse-data:/app/data
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: pulse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pulse_db
+      POSTGRES_USER: pulseuser
+      POSTGRES_PASSWORD: dev_password_123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulseuser -d pulse_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pulse-data:
+    name: pulse-data
+  postgres-data:

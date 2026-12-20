@@ -6,3 +6,11 @@ data/
 .env
 .pytest_cache/
 .coverage
+
+# Pulse database backups
+backup/
+backups/
+*.dump
+*.sql
+.env
+.env.*
